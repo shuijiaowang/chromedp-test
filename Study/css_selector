@@ -1,0 +1,1 @@
+textarea[data-testid="chat_input_input"][placeholder="输入问题"][rows="1"]
