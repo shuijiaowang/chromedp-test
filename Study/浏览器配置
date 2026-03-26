@@ -1,0 +1,26 @@
+opts := append(chromedp.DefaultExecAllocatorOptions[:],
+		chromedp.Flag("headless", false), // 核心：取消无头模式，显示浏览器窗口
+		chromedp.WindowSize(1200, 800),   // 设置浏览器窗口大小
+		chromedp.IgnoreCertErrors,        // 忽略证书错误
+		chromedp.DisableGPU,              // 禁用GPU（避免部分电脑报错）
+		chromedp.Flag("incognito", true), // 无痕模式（每次都是全新浏览器）
+		chromedp.Flag("headless", false),
+		chromedp.WindowSize(1920, 1080),
+		chromedp.DisableGPU,
+		chromedp.IgnoreCertErrors,
+
+		// ========== 【关键：隐藏自动化特征，绕过网站检测】 ==========
+		chromedp.Flag("disable-blink-features", "AutomationControlled"), // 隐藏webdriver核心参数
+		chromedp.Flag("enable-automation", false),                       // 禁用自动化控制
+		chromedp.Flag("disable-infobars", true),                         // 禁用「Chrome正受自动化控制」提示
+		chromedp.Flag("no-sandbox", true),                               // 关闭沙箱
+		chromedp.Flag("disable-dev-shm-usage", true),
+
+		// 伪装真实浏览器指纹
+		chromedp.Flag("lang", "zh-CN"),            // 中文语言
+		chromedp.Flag("start-maximized", true),    // 最大化窗口（真人行为）
+		chromedp.Flag("disable-extensions", true), // 禁用扩展
+		chromedp.Flag("disable-default-apps", true),
+		chromedp.Flag("disable-popup-blocking", true),
+		chromedp.Flag("disable-notifications", true),
+	)
